@@ -146,16 +146,17 @@ class CursorOverlayView(
 
         val uriString = cfg.customImageUri ?: return
 
-        runCatching {
-            contentResolver.openInputStream(Uri.parse(uriString)).use { stream ->
-                if (stream != null) {
-                    BitmapFactory.decodeStream(stream)
-                } else {
-                    null
+        try {
+            val inputStream: java.io.InputStream? =
+                context.contentResolver.openInputStream(Uri.parse(uriString))
+
+            if (inputStream != null) {
+                inputStream.use { stream: java.io.InputStream ->
+                    customBitmap = BitmapFactory.decodeStream(stream)
                 }
             }
-        }.onSuccess {
-            customBitmap = it
+        } catch (_: Exception) {
+            customBitmap = null
         }
     }
 

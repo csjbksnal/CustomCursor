@@ -57,7 +57,6 @@ fun DashboardScreen(vm: CursorViewModel) {
 
     var showFill by remember { mutableStateOf(false) }
     var showBorder by remember { mutableStateOf(false) }
-    var applied by remember { mutableStateOf(false) }
     val scale by animateFloatAsState(
         targetValue = if (applied) 0.95f else 1f,
         animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
